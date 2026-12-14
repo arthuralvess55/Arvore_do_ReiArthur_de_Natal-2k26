@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Árvore de Natal do Rei 2K26">
+  <defs>
+    <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4e2e18"/>
+      <stop offset="50%" stop-color="#6e4223"/>
+      <stop offset="100%" stop-color="#3d2311"/>
+    </linearGradient>
+    <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b5e3a"/>
+      <stop offset="100%" stop-color="#0d3b22"/>
+    </linearGradient>
+    <linearGradient id="pineMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#247a4b"/>
+      <stop offset="100%" stop-color="#124a2b"/>
+    </linearGradient>
+    <linearGradient id="pineLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e945c"/>
+      <stop offset="100%" stop-color="#185c37"/>
+    </linearGradient>
+    <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="45%" stop-color="#ffd147"/>
+      <stop offset="100%" stop-color="#d99100"/>
+    </linearGradient>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe785" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ffe785" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#04150c" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Sombra na base -->
+  <ellipse cx="150" cy="382" rx="78" ry="10" fill="#04130b" opacity="0.45"/>
+
+  <!-- Tronco -->
+  <path d="M132 328 L168 328 L174 380 C174 383 126 383 126 380 Z" fill="url(#trunkGrad)"/>
+  <path d="M142 332 L140 378" stroke="#361e0e" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+  <path d="M158 334 L160 376" stroke="#8a5632" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- Camada 5 (Base - Slots 10, 11, 12 em ~77-78% -> y=308-312) -->
+  <g filter="url(#softShadow)">
+    <path d="M150 232 C110 268 62 300 30 326 C68 334 108 338 150 338 C192 338 232 334 270 326 C238 300 190 268 150 232 Z" fill="url(#pineDark)"/>
+    <path d="M30 326 Q60 335 90 328 Q120 338 150 330 Q180 338 210 328 Q240 335 270 326" fill="none" stroke="#0a2e1a" stroke-width="3" opacity="0.4"/>
+  </g>
+
+  <!-- Camada 4 (Slots 7, 8, 9 em ~63-64% -> y=252-256) -->
+  <g filter="url(#softShadow)">
+    <path d="M150 182 C114 214 72 246 42 272 C76 280 112 284 150 284 C188 284 224 280 258 272 C228 246 186 214 150 182 Z" fill="url(#pineMid)"/>
+  </g>
+
+  <!-- Camada 3 (Slots 4, 5, 6 em ~49-50% -> y=196-200) -->
+  <g filter="url(#softShadow)">
+    <path d="M150 132 C118 162 84 192 56 216 C86 224 118 228 150 228 C182 228 214 224 244 216 C216 192 182 162 150 132 Z" fill="url(#pineDark)"/>
+  </g>
+
+  <!-- Camada 2 (Slots 2, 3 em ~36% -> y=144) -->
+  <g filter="url(#softShadow)">
+    <path d="M150 88 C124 114 96 140 72 162 C98 168 124 172 150 172 C176 172 202 168 228 162 C204 140 176 114 150 88 Z" fill="url(#pineMid)"/>
+  </g>
+
+  <!-- Camada 1 (Topo - Slot 1 em ~24% -> y=96) -->
+  <g filter="url(#softShadow)">
+    <path d="M150 48 C132 72 110 96 92 114 C112 119 130 122 150 122 C170 122 188 119 208 114 C190 96 168 72 150 48 Z" fill="url(#pineLight)"/>
+  </g>
+
+  <!-- Guirlanda / Luzinhas sutis -->
+  <g opacity="0.75">
+    <circle cx="122" cy="108" r="2.2" fill="#ffe082"/>
+    <circle cx="176" cy="106" r="2.2" fill="#ff8a80"/>
+    <circle cx="96" cy="154" r="2.4" fill="#80d8ff"/>
+    <circle cx="150" cy="160" r="2.4" fill="#ffe082"/>
+    <circle cx="204" cy="154" r="2.4" fill="#ff8a80"/>
+    <circle cx="76" cy="210" r="2.5" fill="#ffe082"/>
+    <circle cx="126" cy="216" r="2.5" fill="#80d8ff"/>
+    <circle cx="180" cy="214" r="2.5" fill="#ffe082"/>
+    <circle cx="224" cy="208" r="2.5" fill="#ff8a80"/>
+    <circle cx="58" cy="264" r="2.6" fill="#ff8a80"/>
+    <circle cx="112" cy="272" r="2.6" fill="#ffe082"/>
+    <circle cx="188" cy="272" r="2.6" fill="#80d8ff"/>
+    <circle cx="242" cy="264" r="2.6" fill="#ffe082"/>
+    <circle cx="48" cy="318" r="2.8" fill="#ffe082"/>
+    <circle cx="104" cy="326" r="2.8" fill="#ff8a80"/>
+    <circle cx="196" cy="326" r="2.8" fill="#ffe082"/>
+    <circle cx="252" cy="318" r="2.8" fill="#80d8ff"/>
+  </g>
+
+  <!-- Estrela do Topo -->
+  <circle cx="150" cy="38" r="28" fill="url(#starGlow)"/>
+  <path d="M150 14 L156.5 29.5 L173 30.8 L160.3 41.6 L164.2 57.8 L150 49 L135.8 57.8 L139.7 41.6 L127 30.8 L143.5 29.5 Z" fill="url(#starGrad)" stroke="#fff3c4" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Árvore de Natal do Rei 2K26</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./static/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabeçalho -->
+    <header class="app-header">
+      <div class="header-spacer" aria-hidden="true"></div>
+      <div class="header-title-group">
+        <span class="header-eyebrow">Edição Especial</span>
+        <h1 class="app-title">Árvore de Natal do Rei 2K26</h1>
+        <div id="admin-session-bar" class="admin-session-bar" hidden>
+          <span class="admin-badge">Modo Rei (Admin)</span>
+          <button type="button" id="btn-admin-logout" class="btn-admin-logout">Sair</button>
+        </div>
+      </div>
+      <button
+        type="button"
+        id="btn-admin-trigger"
+        class="btn-admin-trigger"
+        aria-label="Acesso administrativo"
+        title="Acesso administrativo"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 18h18v2H3z" />
+          <path d="M4 15l2-8 6 4 6-4 2 8z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      <section class="tree-stage" aria-label="Árvore de Natal decorada">
+        <div class="tree-container" id="tree-container">
+          <img
+            src="./static/img/arvore.svg"
+            alt="Árvore de Natal do Rei 2K26"
+            class="tree-illustration"
+            draggable="false"
+          />
+
+          <!-- Overlay discreto de carregamento -->
+          <div id="loading-spinner" class="loading-spinner" hidden aria-live="polite" aria-label="Carregando enfeites">
+            <div class="spinner-ring"></div>
+          </div>
+
+          <!-- Camada dinâmica dos 12 enfeites da página atual -->
+          <div class="ornaments-layer" id="ornaments-layer"></div>
+        </div>
+      </section>
+
+      <!-- Barra de Paginação -->
+      <nav class="pagination-bar" aria-label="Paginação dos enfeites">
+        <button type="button" id="btn-prev-page" class="btn-page" aria-label="Página anterior" disabled>
+          &lt; Anterior
+        </button>
+        <span id="page-indicator" class="page-indicator" aria-live="polite">1 / 1</span>
+        <button type="button" id="btn-next-page" class="btn-page" aria-label="Próxima página" disabled>
+          Próxima &gt;
+        </button>
+      </nav>
+
+      <!-- Botões de Ação Principais -->
+      <div class="actions-bar">
+        <button type="button" id="btn-open-decorate" class="btn-primary">
+          Decorar Árvore
+        </button>
+        <button type="button" id="btn-copy-link" class="btn-secondary">
+          Copiar Link da Árvore
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Decorar Árvore -->
+  <div id="modal-decorar" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-decorar-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-decorar-title" class="modal-title">Decorar Árvore</h2>
+        <button type="button" class="btn-modal-close" data-close-modal="modal-decorar" aria-label="Fechar modal">&times;</button>
+      </div>
+      <form id="form-decorar" class="modal-form" novalidate>
+        <fieldset class="form-group">
+          <legend class="form-label">Escolha seu enfeite</legend>
+          <div id="ornament-picker-grid" class="ornament-picker-grid"></div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="input-apelido" class="form-label">Nome ou Apelido</label>
+          <input
+            type="text"
+            id="input-apelido"
+            name="apelido"
+            maxlength="25"
+            required
+            placeholder="Como você quer aparecer na árvore"
+            autocomplete="nickname"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="input-email" class="form-label">E-mail <span class="label-hint">(privado)</span></label>
+          <input
+            type="email"
+            id="input-email"
+            name="email"
+            maxlength="120"
+            required
+            placeholder="seu@email.com"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="input-mensagem" class="form-label">Mensagem para o Rei <span class="label-hint">(privada)</span></label>
+            <span id="mensagem-counter" class="char-counter">0 / 500</span>
+          </div>
+          <textarea
+            id="input-mensagem"
+            name="mensagem"
+            rows="4"
+            maxlength="500"
+            required
+            placeholder="Escreva sua mensagem especial de Natal..."
+          ></textarea>
+        </div>
+
+        <p id="form-decorar-erro" class="form-error" hidden role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-close-modal="modal-decorar">Cancelar</button>
+          <button type="submit" id="btn-submit-decorar" class="btn-primary">Pendurar Enfeite</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Login do Administrador -->
+  <div id="modal-login-admin" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-login-title" hidden>
+    <div class="modal-card modal-card--compact">
+      <div class="modal-header">
+        <h2 id="modal-login-title" class="modal-title">Acesso do Rei</h2>
+        <button type="button" class="btn-modal-close" data-close-modal="modal-login-admin" aria-label="Fechar modal">&times;</button>
+      </div>
+      <form id="form-login-admin" class="modal-form" novalidate>
+        <div class="form-group">
+          <label for="input-admin-senha" class="form-label">Senha Mestra</label>
+          <input
+            type="password"
+            id="input-admin-senha"
+            name="senha"
+            required
+            placeholder="Digite a senha do administrador"
+            autocomplete="current-password"
+          />
+        </div>
+        <p id="form-login-erro" class="form-error" hidden role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-close-modal="modal-login-admin">Cancelar</button>
+          <button type="submit" id="btn-submit-login" class="btn-primary">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Leitura e Moderação Admin -->
+  <div id="modal-leitura-admin" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-leitura-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-leitura-title" class="modal-title">Mensagem do Enfeite</h2>
+        <button type="button" class="btn-modal-close" data-close-modal="modal-leitura-admin" aria-label="Fechar modal">&times;</button>
+      </div>
+      <div class="admin-message-body">
+        <div class="admin-sender-summary">
+          <img id="admin-ornament-icon" src="./static/img/enfeites/bola_dourada.svg" alt="" class="admin-ornament-preview" />
+          <div class="admin-sender-meta">
+            <strong id="admin-ornament-apelido" class="admin-sender-name">Apelido</strong>
+            <span id="admin-ornament-email" class="admin-sender-email">email@exemplo.com</span>
+            <time id="admin-ornament-date" class="admin-sender-date">25/12/2026 00:00</time>
+          </div>
+        </div>
+        <div class="admin-message-box">
+          <p id="admin-ornament-mensagem" class="admin-message-text"></p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-close-modal="modal-leitura-admin">Fechar</button>
+        <button type="button" id="btn-delete-ornament" class="btn-danger">Excluir Enfeite</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast-feedback" class="toast-feedback" role="status" aria-live="polite" hidden></div>
+
+  <script src="./static/js/config.js"></script>
+  <script src="./static/js/app.js"></script>
+</body>
+</html>

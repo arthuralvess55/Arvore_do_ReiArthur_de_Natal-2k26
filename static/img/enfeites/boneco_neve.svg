@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <circle cx="32" cy="44" r="13" fill="#f5f9ff" stroke="#b0c4de" stroke-width="1.4"/>
+  <circle cx="32" cy="26" r="9.5" fill="#ffffff" stroke="#b0c4de" stroke-width="1.4"/>
+  <!-- Cachecol -->
+  <path d="M23 33 Q32 37 41 33 L41 37 Q32 41 23 37 Z" fill="#d92638"/>
+  <path d="M35 35 L39 44 L34 45 L32 36 Z" fill="#b71c1c"/>
+  <!-- Cartola -->
+  <rect x="21" y="16" width="22" height="3" rx="1.5" fill="#263238"/>
+  <rect x="25" y="7" width="14" height="10" rx="1.5" fill="#37474f"/>
+  <rect x="25" y="14" width="14" height="2" fill="#d92638"/>
+  <!-- Rosto -->
+  <circle cx="29" cy="24" r="1.4" fill="#263238"/>
+  <circle cx="35" cy="24" r="1.4" fill="#263238"/>
+  <polygon points="32,26 39,27.5 32,29" fill="#ff7043"/>
+  <!-- Botões -->
+  <circle cx="32" cy="42" r="1.4" fill="#263238"/>
+  <circle cx="32" cy="48" r="1.4" fill="#263238"/>
+</svg>

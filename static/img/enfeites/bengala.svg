@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="caneClip">
+      <path d="M22 25 C22 14 38 14 38 25 L38 52 C38 56 31 56 31 52 L31 25 C31 21 29 21 29 25 C29 29 22 29 22 25 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M22 25 C22 14 38 14 38 25 L38 52 C38 56 31 56 31 52 L31 25 C31 21 29 21 29 25 C29 29 22 29 22 25 Z" fill="#fffaf5"/>
+  <g clip-path="url(#caneClip)">
+    <path d="M16 18 L46 8 M16 28 L46 18 M16 38 L46 28 M16 48 L46 38 M16 58 L46 48" stroke="#d92638" stroke-width="5"/>
+  </g>
+  <path d="M22 25 C22 14 38 14 38 25 L38 52 C38 56 31 56 31 52 L31 25 C31 21 29 21 29 25 C29 29 22 29 22 25 Z" fill="none" stroke="#9e1b28" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,667 @@
+:root {
+  --bg-top: #071913;
+  --bg-bottom: #0d2b20;
+  --surface: rgba(15, 42, 32, 0.88);
+  --surface-solid: #102a20;
+  --surface-elevated: #173a2c;
+  --border-subtle: rgba(246, 201, 87, 0.22);
+  --text-primary: #f7faf8;
+  --text-secondary: #b9cdc3;
+  --gold: #f6c957;
+  --gold-strong: #ffd970;
+  --red: #d63447;
+  --red-hover: #e04658;
+  --danger: #c62828;
+  --danger-hover: #e53935;
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: radial-gradient(circle at 50% 0%, #154332 0%, var(--bg-top) 55%, #04100c 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 14px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cabeçalho */
+.app-header {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-title-group {
+  text-align: center;
+}
+
+.header-eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+
+.app-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 4.4vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  text-shadow: 0 2px 12px rgba(246, 201, 87, 0.2);
+}
+
+.btn-admin-trigger {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-admin-trigger:hover {
+  background: rgba(246, 201, 87, 0.14);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.btn-admin-trigger:active {
+  transform: scale(0.95);
+}
+
+/* Área principal da árvore */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.tree-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.tree-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 3 / 4;
+  user-select: none;
+}
+
+.tree-illustration {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Loading overlay */
+.loading-spinner {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 16, 12, 0.55);
+  backdrop-filter: blur(2px);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.spinner-ring {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid rgba(246, 201, 87, 0.22);
+  border-top-color: var(--gold);
+  animation: spin 0.85s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Camada dos 12 enfeites */
+.ornaments-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.ornament-slot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+
+.ornament-slot:hover {
+  transform: translate(-50%, -54%) scale(1.08);
+  filter: drop-shadow(0 4px 10px rgba(246, 201, 87, 0.38));
+  z-index: 15;
+}
+
+.ornament-slot:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+.ornament-icon {
+  width: clamp(32px, 9.5vw, 42px);
+  height: clamp(32px, 9.5vw, 42px);
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+.ornament-label {
+  display: inline-block;
+  max-width: 78px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(5, 18, 13, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Coordenadas piramidais exatas da Seção 7 da ERS */
+.slot-1  { top: 24%; left: 50%; }
+.slot-2  { top: 36%; left: 38%; }
+.slot-3  { top: 36%; left: 62%; }
+.slot-4  { top: 49%; left: 30%; }
+.slot-5  { top: 50%; left: 50%; }
+.slot-6  { top: 49%; left: 70%; }
+.slot-7  { top: 63%; left: 25%; }
+.slot-8  { top: 64%; left: 48%; }
+.slot-9  { top: 63%; left: 74%; }
+.slot-10 { top: 77%; left: 22%; }
+.slot-11 { top: 78%; left: 50%; }
+.slot-12 { top: 77%; left: 78%; }
+
+/* Paginação */
+.pagination-bar {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-page {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.btn-page:hover:not(:disabled) {
+  background: rgba(246, 201, 87, 0.2);
+}
+
+.btn-page:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+/* Botões de ação principais */
+.actions-bar {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #d63447 0%, #b71c2e 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(214, 52, 71, 0.35);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #e04658 0%, #c62839 100%);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background: var(--danger-hover);
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-danger:active {
+  transform: scale(0.98);
+}
+
+/* Modais */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(3, 12, 9, 0.76);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 420px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-card--compact {
+  max-width: 360px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--gold);
+}
+
+.btn-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.btn-modal-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.label-hint {
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+}
+
+.char-counter {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.modal-form input[type="text"],
+.modal-form input[type="email"],
+.modal-form input[type="password"],
+.modal-form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(4, 16, 12, 0.65);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.modal-form input:focus,
+.modal-form textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(246, 201, 87, 0.16);
+}
+
+/* Seletor visual dos 8 enfeites */
+.ornament-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.picker-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.picker-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.picker-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  text-align: center;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+}
+
+.picker-tile img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.picker-tile span {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.15;
+}
+
+.picker-option input:checked + .picker-tile {
+  border-color: var(--gold);
+  background: rgba(246, 201, 87, 0.16);
+  transform: translateY(-1px);
+}
+
+.picker-option input:checked + .picker-tile span {
+  color: var(--gold-strong);
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Modal Admin Leitura */
+.admin-message-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.admin-sender-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-elevated);
+}
+
+.admin-ornament-preview {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.admin-sender-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.admin-sender-name {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.admin-sender-email,
+.admin-sender-date {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  word-break: break-word;
+}
+
+.admin-message-box {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(4, 16, 12, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.admin-message-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Feedback de erro em formulário e toast */
+.form-error {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(198, 40, 40, 0.22);
+  border: 1px solid rgba(229, 57, 53, 0.55);
+  color: #ffcdd2;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.toast-feedback {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(10, 32, 23, 0.96);
+  border: 1px solid var(--gold);
+  color: var(--gold-strong);
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+
+/* Barra de sessão administrativa no cabeçalho */
+.admin-session-bar {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(246, 201, 87, 0.14);
+  border: 1px solid rgba(246, 201, 87, 0.45);
+}
+
+.admin-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold-strong);
+  letter-spacing: 0.03em;
+}
+
+.btn-admin-logout {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-admin-logout:hover {
+  background: rgba(214, 52, 71, 0.35);
+  border-color: var(--red);
+}
+
+/* Indicador visual de clicável apenas quando autenticado como Admin */
+body:not(.is-admin) .ornament-slot {
+  cursor: default;
+}
+
+body:not(.is-admin) .ornament-slot:hover {
+  transform: translate(-50%, -50%);
+  filter: none;
+}
+
+body.is-admin .ornament-slot {
+  cursor: pointer;
+}
+
+body.is-admin .ornament-slot:hover {
+  transform: translate(-50%, -54%) scale(1.1);
+  filter: drop-shadow(0 0 10px rgba(246, 201, 87, 0.65));
+}
